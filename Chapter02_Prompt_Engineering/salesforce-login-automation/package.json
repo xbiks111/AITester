@@ -1,0 +1,44 @@
+{
+  "name": "salesforce-login-automation",
+  "version": "1.0.0",
+  "description": "Enterprise-level Playwright with TypeScript automation framework for Salesforce login testing",
+  "scripts": {
+    "test": "cucumber-js --require-module ts-node/register --require \"step-definitions/**/*.ts\" --require \"support/**/*.ts\" features",
+    "test:smoke": "cucumber-js --require-module ts-node/register --require \"step-definitions/**/*.ts\" --require \"support/**/*.ts\" features --tags @smoke",
+    "test:regression": "cucumber-js --require-module ts-node/register --require \"step-definitions/**/*.ts\" --require \"support/**/*.ts\" features --tags @regression",
+    "test:valid": "cucumber-js --require-module ts-node/register --require \"step-definitions/**/*.ts\" --require \"support/**/*.ts\" features --tags @valid",
+    "test:invalid": "cucumber-js --require-module ts-node/register --require \"step-definitions/**/*.ts\" --require \"support/**/*.ts\" features --tags @invalid",
+    "test:headed": "cucumber-js --require-module ts-node/register --require \"step-definitions/**/*.ts\" --require \"support/**/*.ts\" features --format html:reports/report.html",
+    "test:debug": "cucumber-js --require-module ts-node/register --require \"step-definitions/**/*.ts\" --require \"support/**/*.ts\" features --format progress",
+    "test:report": "cucumber-js --require-module ts-node/register --require \"step-definitions/**/*.ts\" --require \"support/**/*.ts\" features --format html:reports/cucumber-report.html",
+    "test:parallel": "cucumber-js --require-module ts-node/register --require \"step-definitions/**/*.ts\" --require \"support/**/*.ts\" features --parallel 4",
+    "clean": "rm -rf reports/*",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix",
+    "tsc": "tsc --noEmit",
+    "tsc:watch": "tsc --noEmit --watch"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "cucumber",
+    "salesforce",
+    "automation",
+    "enterprise"
+  ],
+  "author": "Automation Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.5.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@cucumber/cucumber": "^10.0.0",
+    "dotenv": "^16.3.1",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^9.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {}
+}
